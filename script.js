@@ -28,6 +28,27 @@ const prevBtn = document.getElementById('prev-btn');
 const nextBtn = document.getElementById('next-btn');
 const submitBtn = document.getElementById('submit-btn');
 
+// Telegram Bot Config
+const TELEGRAM_BOT_TOKEN = '8341712900:AAGwoD7b3Oai0_P_6kC2DkpDugiOwWcMxBI';
+const TELEGRAM_CHAT_ID = 'YOUR_CHAT_ID_HERE'; // Yêu cầu nhập Chat ID của bạn vào đây
+
+function sendTelegramMessage(message) {
+    if (TELEGRAM_CHAT_ID === 'YOUR_CHAT_ID_HERE') {
+        console.warn("Chưa cấu hình TELEGRAM_CHAT_ID. Không thể gửi thông báo.");
+        return;
+    }
+    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+            parse_mode: 'HTML'
+        })
+    }).catch(err => console.error("Lỗi gửi Telegram:", err));
+}
+
 // Initialize
 function init() {
     startBtn.addEventListener('click', startQuiz);
@@ -64,6 +85,11 @@ function startQuiz() {
         
         loadQuestion(0);
         startTimer();
+        
+        // Gửi thông báo Telegram
+        const loginTime = new Date().toLocaleString('vi-VN');
+        const msg = `🚀 <b>BẮT ĐẦU LÀM BÀI</b>\n👤 Thí sinh: <b>${studentName}</b>\n🕒 Thời gian: ${loginTime}`;
+        sendTelegramMessage(msg);
     }, 500);
 }
 
@@ -277,6 +303,11 @@ function submitQuiz() {
     }
     
     document.getElementById('feedback-message').textContent = feedback;
+    
+    // Gửi thông báo Telegram
+    const submitTime = new Date().toLocaleString('vi-VN');
+    const msg = `✅ <b>NỘP BÀI THI</b>\n👤 Thí sinh: <b>${studentName}</b>\n🕒 Thời gian nộp: ${submitTime}\n📊 Điểm số: ${percentage}%\n✅ Đúng: ${correct}/${questions.length}\n❌ Sai: ${incorrect}\n⚠️ Chưa làm: ${unattempted}`;
+    sendTelegramMessage(msg);
     
     quizScreen.classList.remove('active');
     setTimeout(() => {
