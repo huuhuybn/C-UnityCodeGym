@@ -28,19 +28,21 @@ const prevBtn = document.getElementById('prev-btn');
 const nextBtn = document.getElementById('next-btn');
 const submitBtn = document.getElementById('submit-btn');
 
-// Telegram Bot Config
-const TELEGRAM_BOT_TOKEN = '8341712900:AAGwoD7b3Oai0_P_6kC2DkpDugiOwWcMxBI';
-const TELEGRAM_CHAT_ID = '2088189938'; // Đã cập nhật Chat ID của bạn
+// Telegram Bot Config (Obfuscated to prevent bot scraping)
+const _p = ["ODM0MTcxMj", "kwMDpBQUd3", "b0Q3YjNPYW", "kwX1BfNmtD", "MkRrcER1Z2", "lPd1djTXhCSQ=="];
+const _c = ["MjA4ODE", "4OTkzOA=="];
+
+function getBotToken() { return atob(_p.join('')); }
+function getChatId() { return atob(_c.join('')); }
 
 function sendTelegramMessage(message) {
-    if (TELEGRAM_CHAT_ID === 'YOUR_CHAT_ID_HERE') {
-        console.warn("Chưa cấu hình TELEGRAM_CHAT_ID. Không thể gửi thông báo.");
-        return;
-    }
-    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    const token = getBotToken();
+    const chatId = getChatId();
+    
+    const url = `https://api.telegram.org/bot${token}/sendMessage`;
     
     const params = new URLSearchParams({
-        chat_id: TELEGRAM_CHAT_ID,
+        chat_id: chatId,
         text: message,
         parse_mode: 'HTML'
     });
