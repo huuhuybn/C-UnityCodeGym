@@ -30,7 +30,7 @@ const submitBtn = document.getElementById('submit-btn');
 
 // Telegram Bot Config
 const TELEGRAM_BOT_TOKEN = '8341712900:AAGwoD7b3Oai0_P_6kC2DkpDugiOwWcMxBI';
-const TELEGRAM_CHAT_ID = 'YOUR_CHAT_ID_HERE'; // Yêu cầu nhập Chat ID của bạn vào đây
+const TELEGRAM_CHAT_ID = '2088189938'; // Đã cập nhật Chat ID của bạn
 
 function sendTelegramMessage(message) {
     if (TELEGRAM_CHAT_ID === 'YOUR_CHAT_ID_HERE') {
@@ -38,14 +38,17 @@ function sendTelegramMessage(message) {
         return;
     }
     const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+    
+    const params = new URLSearchParams({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: message,
+        parse_mode: 'HTML'
+    });
+
     fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: message,
-            parse_mode: 'HTML'
-        })
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: params.toString()
     }).catch(err => console.error("Lỗi gửi Telegram:", err));
 }
 
